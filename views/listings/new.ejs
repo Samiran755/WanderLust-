@@ -1,0 +1,83 @@
+<% layout("layouts/boilerplate") -%>
+
+    <body>
+
+        <div class="row">
+            <div class="col-8 offset-2">
+                <h3>Create New listing</h3>
+                <form action="/listings" method="POST" novalidate class="needs-validation"
+                    enctype="multipart/form-data">
+                    <div>
+                        <label for="title" class="form-label">Title:</label>
+                        <input type="text" placeholder="Add a catchy title" name="listings[title]" class="form-control"
+                            required>
+                        <div class="invalid-feedback">
+                            Please give a title!
+                        </div>
+                        <br>
+
+                    </div>
+                    <div>
+                        <label for="description" class="form-label">Description:</label>
+                        <input type="text" placeholder="Enter Description" name="listings[description]"
+                            class="form-control" required>
+                        <div class="invalid-feedback">
+                            Please enter description!
+                        </div><br>
+                    </div>
+
+                    <div>
+                        <label for="image" class="form-label">Upload Image:</label>
+                        <input type="file" name="listings[image]" class="form-control" required><br>
+                    </div>
+                    <div class="row">
+                        <div class="col-4">
+                            <label for="price" class="form-label">Price:<i class="tax-info"> &nbsp;  ( +18% GST)</i></label>
+                            <input type="text" placeholder="1200" name="listings[price]" class="form-control" required>
+                            <div class="invalid-feedback">
+                                Please enter price!
+                            </div><br>
+                        </div>
+                        <div class="col-8">
+                            <label for="country" class="form-label">Country:</label>
+                            <input type="text" placeholder="India" name="listings[country]" class="form-control"
+                                required>
+                            <div class="invalid-feedback">
+                                Please enter country name!
+                            </div><br>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="location" class="form-label">Location:</label>
+
+                        <input type="text" placeholder="Guwahti,Assam" name="listings[location]" class="form-control"
+                            required>
+                        <div class="invalid-feedback">
+                            Please enter location!
+                        </div><br>
+                    </div>
+                    <div>
+                        <label class="form-label" for="category">Choose a Category:</label>
+                        <select id="category" name="listings[category]" class="form-control" required>
+                            <option value="" disabled selected>Select a category</option>
+                            <option value="Trending">Trending</option>
+                            <option value="Rooms">Rooms</option>
+                            <option value="Iconic Cities">Iconic Cities</option>
+                            <option value="Mountains">Mountains</option>
+                            <option value="Castles">Castles</option>
+                            <option value="Amazing pools">Amazing pools</option>
+                            <option value="Camping">Camping</option>
+                            <option value="Farms">Farms</option>
+                            <option value="Arctic">Arctic</option>
+                            <option value="Domes">Domes</option>
+                            <option value="Boats">Boats</option>
+                        </select><br>
+                    </div>
+
+                    <button class="btn btn-dark add-btn">Add</button>
+                    <br><br>
+                </form>
+            </div>
+        </div>
+        
+    </body>

@@ -1,0 +1,66 @@
+<!-- Styling  -->
+<style>
+    .btn-search{
+     background-color:#fe424d;
+     color:#fff;
+     border-radius: 1.5rem;
+     padding: 0 1rem 0 1rem;
+    }
+     .btn-search:hover{
+     background-color:#fe424d;
+     color:#fff;
+    }
+    .btn-search i{
+        display: inline;
+        margin-right: 0.2rem;
+    }
+    .inp-search{
+        border-radius: 1.5rem;
+        padding: 0.5rem 5rem 0.5rem 5em;
+    }
+    .nav-opt{
+        opacity: 0.8;
+    }
+    .nav-opt:hover{
+        opacity: 1;
+        text-decoration: underline;
+        font-weight: 580;
+    }
+    .nav-opt-icon:hover{
+        opacity: 0.8;
+    }
+</style>
+
+<!-- Body  -->
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand nav-opt-icon" href="/listings"><i class="fa-solid fa-compass"></i></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+                <a class="nav-link nav-opt" href="/listings"><b>Explore</b></a>
+
+            </div>
+            <div class="navbar-nav ms-auto">
+                <form action="/listings/search" class="d-flex" role="search" method="GET">
+      <input class="form-control me-2 inp-search" name="place" type="search" placeholder="Search By Location" />
+      <button class="btn btn-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+    </form>
+            </div>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link nav-opt" href="/listings/new">Add new Listing</a>
+
+                <%if(!currUser){%>
+                    <a class="nav-link nav-opt" href="/signup"><b>Sign up</b></a>
+                    <a class="nav-link nav-opt" href="/login"><b>Log in</b></a>
+                    <%}%>
+                        <%if(currUser){%>
+                            <a class="nav-link nav-opt" href="/logout">Log out</a>
+                            <%}%>
+
+            </div>
+        </div>
+    </div>
+</nav>

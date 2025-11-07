@@ -1,0 +1,174 @@
+
+<!-- styling---- -->
+    <style>
+  #filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter {
+    text-align: center;
+    margin-right: 2rem;
+    margin-top: 2rem;
+  }
+
+  .filter p {
+    font-size: 0.9rem;
+  }
+
+  .tax-info {
+    display: none;
+  }
+
+  .tax-toggle {
+    border: 1px solid black;
+    border-radius: 1rem;
+    padding: 0.7rem;
+    height: 3.2rem;
+    display: flex;
+    align-items: center;
+    margin-left: 5rem;
+    margin-top: 0.5rem;
+  }
+
+  .filter a {
+    text-decoration: none;
+    opacity: 0.8;
+    color: black;
+  }
+
+  .filter a:hover {
+    opacity: 1;
+    cursor: pointer;
+    font-weight: 580;
+  }
+
+  /* --- MOBILE VIEW --- */
+  @media (max-width: 768px) {
+    #filters {
+      justify-content: space-around;
+    }
+
+    .filter {
+      margin-right: 1rem;
+      margin-top: 1rem;
+    }
+
+    /* Hide filters except first 3 and the More button */
+    .filter:nth-child(n+5) {
+      display: none;
+    }
+
+    #moreFiltersBtn {
+      display: inline-block;
+      border: 1px solid black;
+      border-radius: 1rem;
+      padding: 0.5rem 1rem;
+      background-color: #f8f9fa;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    #moreFiltersBtn:hover {
+      background-color: #e0e0e0;
+    }
+  }
+
+  /* --- DESKTOP VIEW --- */
+  @media (min-width: 769px) {
+    #moreFiltersBtn {
+      display: none;
+    }
+  }
+</style>
+
+<div class="collapse show col-8 offset-2" id="filtersCollapse">
+  <div id="filters" class="mt-4">
+    <div class="filter">
+      <div><a href="/listings/trending"><i class="fa-solid fa-fire"></i></a></div>
+      <a href="/listings/trending"><p>Trending</p></a>
+    </div>
+    <div class="filter">
+      <div><a href="/listings/rooms"><i class="fa-solid fa-bed"></i></a></div>
+      <a href="/listings/rooms"><p>Rooms</p></a>
+    </div>
+    <div class="filter">
+      <div><a href="/listings/cities"><i class="fa-solid fa-mountain-city"></i></a></div>
+      <a href="/listings/cities"><p>Iconic Cities</p></a>
+    </div>
+    <div class="filter">
+      <div><a href="/listings/mountains"><i class="fa-solid fa-mountain"></i></a></div>
+      <a href="/listings/mountains"><p>Mountains</p></a>
+    </div>
+    <div class="filter">
+      <div><a href="/listings/castles"><i class="fa-solid fa-chess-rook"></i></a></div>
+      <a href="/listings/castles"><p>Castles</p></a>
+    </div>
+    <div class="filter">
+      <div><a href="/listings/pools"><i class="fa-solid fa-person-swimming"></i></a></div>
+      <a href="/listings/pools"><p>Amazing Pools</p></a>
+    </div>
+    <div class="filter">
+      <div><a href="/listings/camping"><i class="fa-solid fa-campground"></i></a></div>
+      <a href="/listings/camping"><p>Camping</p></a>
+    </div>
+    <div class="filter">
+      <div><a href="/listings/farms"><i class="fa-solid fa-cow"></i></a></div>
+      <a href="/listings/farms"><p>Farms</p></a>
+    </div>
+    <div class="filter">
+      <div><a href="/listings/arctic"><i class="fa-solid fa-snowflake"></i></a></div>
+      <a href="/listings/arctic"><p>Arctic</p></a>
+    </div>
+    <div class="filter">
+      <div><a href="/listings/domes"><i class="fa-solid fa-landmark-dome"></i></a></div>
+      <a href="/listings/domes"><p>Domes</p></a>
+    </div>
+    <div class="filter">
+      <div><a href="/listings/boats"><i class="fa-solid fa-ship"></i></a></div>
+      <a href="/listings/boats"><p>Boats</p></a>
+    </div>
+
+    <div id="moreFiltersBtn">More</div>
+
+    <div class="tax-toggle ms-auto">
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+        <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Tax info toggle
+  let taxSwitch = document.getElementById("switchCheckDefault");
+  taxSwitch.addEventListener("click", () => {
+    let taxInfo = document.getElementsByClassName("tax-info");
+    for (info of taxInfo) {
+      if (info.style.display != "inline") {
+        info.style.display = "inline";
+      } else {
+        info.style.display = "none";
+      }
+    }
+  });
+
+  // Mobile "More" button toggle
+  const moreBtn = document.getElementById("moreFiltersBtn");
+  moreBtn.addEventListener("click", () => {
+    const filters = document.querySelectorAll(".filter:nth-child(n+5)");
+    filters.forEach(filter => {
+      if (filter.style.display === "none" || filter.style.display === "") {
+        filter.style.display = "block";
+        moreBtn.textContent = "Less";
+      } else {
+        filter.style.display = "none";
+        moreBtn.textContent = "More";
+      }
+    });
+  });
+</script>
+
